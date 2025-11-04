@@ -38,7 +38,7 @@ export default class PluginEditing extends Plugin {
                 })
             },
             view: {
-                name: 'qz-link',
+                name: 'wc-link',
                 attributes: ['href', 'title']
             }
         })
@@ -59,7 +59,7 @@ export default class PluginEditing extends Plugin {
                 attributes['outline'] = modelElement.getAttribute('outline')
             }
 
-            const element = writer.createContainerElement('qz-link', attributes)
+            const element = writer.createContainerElement('wc-link', attributes)
 
             if (isEditing) {
                 // Mark this new element as qz one in order to easily identify it on other parts of the plugin.

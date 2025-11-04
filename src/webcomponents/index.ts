@@ -1,12 +1,12 @@
 /**
  * Custom WebComponents
- * These components replace the Quartz design system components
- * with standalone, custom implementations.
+ * These components are standalone, framework-agnostic web components
+ * that can be used in any HTML context, including CKEditor.
  */
 
-export { default as QzLinkElement } from './qz-link'
-export { default as QzTooltipElement } from './qz-tooltip'
-export { default as QzIconElement } from './qz-icon'
+export { default as WcLinkElement } from './wc-link'
+export { default as WcTooltipElement } from './wc-tooltip'
+export { default as WcIconElement } from './wc-icon'
 
 /**
  * Register all custom elements
@@ -14,7 +14,7 @@ export { default as QzIconElement } from './qz-icon'
  */
 export function registerAllComponents() {
     // Components will auto-register when imported
-    import('./qz-link')
-    import('./qz-tooltip')
-    import('./qz-icon')
+    import('./wc-link')
+    import('./wc-tooltip')
+    import('./wc-icon')
 }

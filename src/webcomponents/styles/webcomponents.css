@@ -4,22 +4,22 @@
  */
 
 /* Ensure icons align properly with text */
-qz-icon {
+wc-icon {
   vertical-align: bottom;
   display: inline-block;
 }
 
 /* Ensure links display inline */
-qz-link {
+wc-link {
   display: inline-block;
 }
 
 /* Ensure tooltips display inline */
-qz-tooltip {
+wc-tooltip {
   display: inline-block;
 }
 
 /* Optional: Add some spacing for buttons in paragraphs */
-p qz-link[button] {
+p wc-link[button] {
   margin: 4px 2px;
 }

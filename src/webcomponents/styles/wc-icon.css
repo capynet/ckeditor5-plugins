@@ -1,0 +1,38 @@
+/* WC-Icon Styles */
+
+:host {
+  display: inline-block;
+  vertical-align: bottom;
+  line-height: 0;
+}
+
+.icon-container {
+  display: inline-block;
+  line-height: 0;
+}
+
+svg {
+  display: block;
+  fill: currentColor;
+}
+
+/* Color variants */
+:host([color="black"]) {
+  color: #000000;
+}
+
+:host([color="white"]) {
+  color: #ffffff;
+}
+
+:host([color="green"]) {
+  color: #00a651;
+}
+
+:host([color="red"]) {
+  color: #e31b23;
+}
+
+:host([color="highlight"]) {
+  color: #0066cc;
+}

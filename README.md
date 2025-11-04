@@ -3,11 +3,11 @@ Provides CKEditor5 plugins with custom webcomponents for links, tooltips, and ic
 
 ## Custom WebComponents
 This project includes standalone webcomponents that replace the previous Quartz dependency:
-- **qz-link**: Custom link component with button styling options
-- **qz-tooltip**: Tooltip component with positioning support
-- **qz-icon**: SVG icon component with 108+ icons
+- **wc-link**: Custom link component with button styling options
+- **wc-tooltip**: Tooltip component with positioning support
+- **wc-icon**: SVG icon component with 108+ icons
 
-The webcomponents are located in `src/webcomponents/` and are automatically bundled with the plugins.
+The webcomponents are located in `src/webcomponents/` with separated CSS files for better maintainability, and are automatically bundled with the plugins.
 
 ## Compilation mode
 This repo is able to compile the same code for two kind of targets:
@@ -29,20 +29,20 @@ For managing the different imports (DLL requires import of CKEditor modules from
 
 ## WebComponents API
 
-### qz-link
+### wc-link
 ```html
-<qz-link href="https://example.com" title="Link title" target="_blank">
+<wc-link href="https://example.com" title="Link title" target="_blank">
   Link text
-</qz-link>
+</wc-link>
 
 <!-- As button -->
-<qz-link href="#" button>Button Link</qz-link>
+<wc-link href="#" button>Button Link</wc-link>
 
 <!-- As outline button -->
-<qz-link href="#" button outline>Outline Button</qz-link>
+<wc-link href="#" button outline>Outline Button</wc-link>
 
 <!-- With size -->
-<qz-link href="#" button size="huge">Large Button</qz-link>
+<wc-link href="#" button size="huge">Large Button</wc-link>
 ```
 
 **Attributes:**
@@ -53,12 +53,12 @@ For managing the different imports (DLL requires import of CKEditor modules from
 - `size`: 'normal' | 'large' | 'huge' - button size
 - `target`: '_self' | '_blank' - link target
 
-### qz-tooltip
+### wc-tooltip
 ```html
-<qz-tooltip position="top">
+<wc-tooltip position="top">
   Tooltip content here
   <span slot="trigger">Hover me</span>
-</qz-tooltip>
+</wc-tooltip>
 ```
 
 **Attributes:**
@@ -68,13 +68,22 @@ For managing the different imports (DLL requires import of CKEditor modules from
 - `trigger`: Element that triggers the tooltip
 - `default`: Tooltip content
 
-### qz-icon
+### wc-icon
 ```html
-<qz-icon name="download" height="24" color="black"></qz-icon>
+<wc-icon name="download" height="24" color="black"></wc-icon>
 ```
 
 **Attributes:**
 - `name`: Icon name (required) - 108+ icons available
 - `height`: '24' | '32' | '56' - icon height in pixels
 - `color`: 'black' | 'white' | 'green' | 'red' | 'highlight' - icon color
+
+## Architecture
+
+The webcomponents follow a clean separation of concerns:
+- **JavaScript** (`src/webcomponents/wc-*.ts`): Component logic and Shadow DOM
+- **CSS** (`src/webcomponents/styles/wc-*.css`): Styles imported as inline stylesheets
+- **Assets** (`src/plugins/QzIcons/assets/icons/`): SVG icon files
+
+All components use Shadow DOM for encapsulation and are framework-agnostic.
 

@@ -57,7 +57,7 @@ export default class PluginEditing extends Plugin {
                 return element
             },
             view: {
-                name: 'qz-tooltip'
+                name: 'wc-tooltip'
             }
         })
 
@@ -65,7 +65,7 @@ export default class PluginEditing extends Plugin {
         conversion.for('editingDowncast').elementToElement({
             model: 'qzTooltipSchema',
             view: (modelElement, {writer}) => {
-                const tooltipElement = writer.createContainerElement('qz-tooltip', {
+                const tooltipElement = writer.createContainerElement('wc-tooltip', {
                     position: modelElement.getAttribute('position')
                 })
 
@@ -96,7 +96,7 @@ export default class PluginEditing extends Plugin {
         conversion.for('dataDowncast').elementToElement({
             model: 'qzTooltipSchema',
             view: (modelElement, {writer}) => {
-                const tooltipElement = writer.createContainerElement('qz-tooltip', {
+                const tooltipElement = writer.createContainerElement('wc-tooltip', {
                     position: modelElement.getAttribute('position')
                 })
 

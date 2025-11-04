@@ -3,10 +3,10 @@ import QzIcons from "./plugins/QzIcons/Plugin";
 import QzTooltip from "./plugins/QzTooltip/Plugin";
 import EnhancedLink from "./plugins/enhancedLink/enhancedLink";
 
-// Import custom webcomponents (replaces Quartz dependency)
-import './webcomponents/qz-link';
-import './webcomponents/qz-tooltip';
-import './webcomponents/qz-icon';
+// Import custom webcomponents
+import './webcomponents/wc-link';
+import './webcomponents/wc-tooltip';
+import './webcomponents/wc-icon';
 
 export {
     QzLink,
@@ -16,6 +16,6 @@ export {
 }
 
 // Export webcomponents
-export { default as QzLinkElement } from './webcomponents/qz-link';
-export { default as QzTooltipElement } from './webcomponents/qz-tooltip';
-export { default as QzIconElement } from './webcomponents/qz-icon';
+export { default as WcLinkElement } from './webcomponents/wc-link';
+export { default as WcTooltipElement } from './webcomponents/wc-tooltip';
+export { default as WcIconElement } from './webcomponents/wc-icon';

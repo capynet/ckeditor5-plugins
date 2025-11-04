@@ -19,115 +19,115 @@
             Find on this editor all plugins created on this project. Inside CKEditor you have each possible example and on the right side out of the editor you have the same webcomponents added for having a real comparison of them.
         </p>
         <h2>
-            &lt;qz-link&gt;
+            &lt;wc-link&gt;
         </h2>
         <p>
             Here you have some examples:
-            <qz-link href="#" title="title of just a link">Just a link</qz-link> &nbsp;
-            <qz-link href="#" title="title of a button" button>As button</qz-link>
+            <wc-link href="#" title="title of just a link">Just a link</wc-link> &nbsp;
+            <wc-link href="#" title="title of a button" button>As button</wc-link>
             and as &nbsp;
-            <qz-link href="#" title="title of outline" button outline>outline button</qz-link>&nbsp;
-            <qz-link href="#" title="title of outline" size="huge" button>A big button</qz-link>
+            <wc-link href="#" title="title of outline" button outline>outline button</wc-link>&nbsp;
+            <wc-link href="#" title="title of outline" size="huge" button>A big button</wc-link>
         </p>
         <p>
-            <qz-link href="http://google.com" title="" target="_self">Link with target to same window</qz-link>
-            <qz-link href="http://google.com" title="" target="_blank">Link with target to new tab</qz-link>
+            <wc-link href="http://google.com" title="" target="_self">Link with target to same window</wc-link>
+            <wc-link href="http://google.com" title="" target="_blank">Link with target to new tab</wc-link>
         </p>
         <h2>
-            &lt;qz-icon&gt;
+            &lt;wc-icon&gt;
         </h2>
         <p>
             Icon example:
-            <qz-icon name="caret-down" height="24"></qz-icon>
+            <wc-icon name="caret-down" height="24"></wc-icon>
         </p>
         <h2>
-            &lt;qz-tooltip&gt;
+            &lt;wc-tooltip&gt;
         </h2>
 
         <p>
-            <qz-tooltip position="top">
+            <wc-tooltip position="top">
                 This is a tooltip
                 <span slot="trigger">Hover me</span>
-            </qz-tooltip>
+            </wc-tooltip>
         </p>
 
         <p>
-            <qz-tooltip position="top">
+            <wc-tooltip position="top">
                 This is the tooltip content.
-                <span slot="trigger">Tooltip with icon <qz-icon height="18" name="info"></qz-icon></span>
-            </qz-tooltip>
+                <span slot="trigger">Tooltip with icon <wc-icon height="18" name="info"></wc-icon></span>
+            </wc-tooltip>
         </p>
 
         <p>
-            <qz-tooltip position="top">
-                <qz-icon height="26" name="download"></qz-icon> &nbsp; This is the tooltip content
+            <wc-tooltip position="top">
+                <wc-icon height="26" name="download"></wc-icon> &nbsp; This is the tooltip content
                 <span slot="trigger">Tooltip with icons inside the tooltip</span>
-            </qz-tooltip>
+            </wc-tooltip>
         </p>
     </div>
 
     <div id="components-showcase">
-        <h2>Quartz web-components outside CKEditor</h2>
+        <h2>Custom web-components outside CKEditor</h2>
 
         <hr>
         <br>
-        <h3>&lt;qz-link/&gt;</h3>
-        <p>Web component qz-link only:</p>
+        <h3>&lt;wc-link/&gt;</h3>
+        <p>Web component wc-link only:</p>
         <p>
-            <qz-link href="#" title="A title">
+            <wc-link href="#" title="A title">
                 Here is a link
-            </qz-link>
+            </wc-link>
         </p>
-        <p>Web component qz-link with button style:</p>
+        <p>Web component wc-link with button style:</p>
         <p>
-            <qz-link href="#" title="A title" button>
+            <wc-link href="#" title="A title" button>
                 Button style
-            </qz-link>
+            </wc-link>
         </p>
-        <p>Web component qz-link with outline button style:</p>
+        <p>Web component wc-link with outline button style:</p>
         <p>
-            <qz-link href="#" title="A title" button outline>
+            <wc-link href="#" title="A title" button outline>
                 Button style outline
-            </qz-link>
+            </wc-link>
         </p>
 
 
         <hr>
         <br>
-        <h3>&lt;qz-icon/&gt;</h3>
+        <h3>&lt;wc-icon/&gt;</h3>
 
         <p>
-            <qz-icon height="26" name="download"></qz-icon>
+            <wc-icon height="26" name="download"></wc-icon>
         </p>
 
         <hr>
         <br>
-        <h3>&lt;qz-tooltip/&gt;</h3>
+        <h3>&lt;wc-tooltip/&gt;</h3>
 
         <p>With an icon and top/bottom position:</p>
         <p>
-            <qz-tooltip position="top">
+            <wc-tooltip position="top">
                 <span slot="trigger">
-                    <qz-icon height="26" name="info"></qz-icon> sample on top
+                    <wc-icon height="26" name="info"></wc-icon> sample on top
                 </span>
                 Here is tooltip with position top
-            </qz-tooltip>
+            </wc-tooltip>
         </p>
         <p>
-            <qz-tooltip position="bottom">
+            <wc-tooltip position="bottom">
                 <span slot="trigger">
-                    <qz-icon height="26" name="info"></qz-icon> sample on bottom
+                    <wc-icon height="26" name="info"></wc-icon> sample on bottom
                 </span>
                 Here is tooltip with position bottom
 
-            </qz-tooltip>
+            </wc-tooltip>
         </p>
         <p>With a text:</p>
         <p>
-            <qz-tooltip position="top">
+            <wc-tooltip position="top">
                 <span height="26" name="caret-down" slot="trigger">Hover this text</span>
                 Here is tooltip
-            </qz-tooltip>
+            </wc-tooltip>
         </p>
 
     </div>

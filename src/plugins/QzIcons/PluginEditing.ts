@@ -34,7 +34,7 @@ export default class PluginIconsEditing extends Plugin {
                 })
             },
             view: {
-                name: 'qz-icon',
+                name: 'wc-icon',
                 attributes: ['name']
             }
         })
@@ -52,7 +52,7 @@ export default class PluginIconsEditing extends Plugin {
                 attributes['color'] = modelElement.getAttribute('color')
             }
 
-            const element = writer.createContainerElement('qz-icon', attributes)
+            const element = writer.createContainerElement('wc-icon', attributes)
 
             if (isEditing) {
                 // Mark this new element as qz one in order to easily identify it on other parts of the plugin.
