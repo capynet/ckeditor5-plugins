@@ -7,13 +7,51 @@ import QzIcons from "./plugins/QzIcons/Plugin";
 import QzTooltip from "./plugins/QzTooltip/Plugin";
 import EnhancedLink from "./plugins/enhancedLink/enhancedLink";
 
+// Dark Mode Toggle Functionality
+function initThemeToggle() {
+    const themeToggle = document.getElementById('theme-toggle');
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    // Check for saved theme preference or default to system preference
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+        document.body.classList.add('dark-mode');
+    }
+
+    // Toggle theme on button click
+    themeToggle?.addEventListener('click', () => {
+        const isDarkMode = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    });
+
+    // Listen for system theme changes
+    prefersDarkScheme.addEventListener('change', (e) => {
+        if (!localStorage.getItem('theme')) {
+            if (e.matches) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        }
+    });
+}
+
+// Initialize theme toggle when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThemeToggle);
+} else {
+    initThemeToggle();
+}
+
+// Initialize CKEditor
 ClassicEditor
     .create(document.querySelector('#editor') as HTMLElement, {
         plugins: [
             // Our plugins:
-            QzLink, QzTooltip, QzIcons,EnhancedLink,
+            QzLink, QzTooltip, QzIcons, EnhancedLink,
             // Ckeditor extra tools.
-            Essentials, Heading, Paragraph, ContextualBalloon, Bold, Alignment, SourceEditing],
+            Essentials, Heading, Paragraph, ContextualBalloon, Bold, Alignment, SourceEditing
+        ],
         toolbar: [
             'btnQzLink',
             'btnQzIcons',
@@ -43,3 +81,10 @@ ClassicEditor
             ]
         },
     })
+    .then(editor => {
+        console.log('✨ CKEditor initialized successfully!');
+        console.log('Editor instance:', editor);
+    })
+    .catch(error => {
+        console.error('Error initializing CKEditor:', error);
+    });

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Preview</title>
+    <title>CKEditor 5 - Quartz Plugins Development Environment</title>
 
     <!-- We are adapting QZ components. Lets load here the components we need -->
     <script src="./public/quartz/dist/vendor.js"></script>
@@ -13,131 +13,258 @@
     <script src="./public/quartz/dist/components/qz-link.js"></script>
     <link rel="stylesheet" href="./public/quartz/dist/tailwind.css">
 
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.css">
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/47.1.0/ckeditor5.css">
     <link rel="stylesheet" href="./public/preview.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Header -->
+    <header class="dev-header">
+        <div class="dev-header-content">
+            <div class="dev-header-left">
+                <div class="dev-logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="6" fill="url(#gradient)"/>
+                        <path d="M8 16L14 10L20 16L14 22L8 16Z" fill="white" opacity="0.9"/>
+                        <path d="M14 10L20 16L24 12L18 6L14 10Z" fill="white" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" style="stop-color:#667eea"/>
+                                <stop offset="100%" style="stop-color:#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="dev-logo-text">
+                        <h1>CKEditor 5 Plugins</h1>
+                        <span>Development Environment</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dev-header-right">
+                <div class="version-badge">
+                    <span class="version-label">CKEditor</span>
+                    <span class="version-number">v47.1.0</span>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 3V1M10 19V17M17 10H19M1 10H3M15.5 4.5L17 3M3 17L4.5 15.5M15.5 15.5L17 17M3 3L4.5 4.5M14 10C14 12.2091 12.2091 14 10 14C7.79086 14 6 12.2091 6 10C6 7.79086 7.79086 6 10 6C12.2091 6 14 7.79086 14 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M17 10.5C16 14.5 12.5 17.5 8.5 17.5C4.5 17.5 1 14 1 10C1 6 4 2.5 8 2.5C8.5 2.5 9 2.5 9.5 2.5C7.5 4 6.5 6 6.5 8.5C6.5 12.5 9.5 15.5 13.5 15.5C15 15.5 16.5 15 17 10.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
 
-<div class="main-container">
-    <div id="editor">
-        <p>
-            Find on this editor all plugins created on this project. Inside CKEditor you have each possible example and on the right side out of the editor you have the same webcomponents added for having a real comparison of them.
-        </p>
-        <h2>
-            &lt;qz-link&gt;
-        </h2>
-        <p>
-            Here you have some examples:
-            <qz-link href="#" title="title of just a link">Just a link</qz-link> &nbsp;
-            <qz-link href="#" title="title of a button" button>As button</qz-link>
-            and as &nbsp;
-            <qz-link href="#" title="title of outline" button outline>outline button</qz-link>&nbsp;
-            <qz-link href="#" title="title of outline" size="huge" button>A big button</qz-link>
-        </p>
-        <p>
-            <qz-link href="http://google.com" title="" target="_self">Link with target to same window</qz-link>
-            <qz-link href="http://google.com" title="" target="_blank">Link with target to new tab</qz-link>
-        </p>
-        <h2>
-            &lt;qz-icon&gt;
-        </h2>
-        <p>
-            Icon example:
-            <qz-icon name="caret-down" height="24"></qz-icon>
-        </p>
-        <h2>
-            &lt;qz-tooltip&gt;
-        </h2>
-
-        <p>
-            <qz-tooltip position="top">
-                This is a tooltip
-                <span slot="trigger">Hover me</span>
-            </qz-tooltip>
-        </p>
-
-        <p>
-            <qz-tooltip position="top">
-                This is the tooltip content.
-                <span slot="trigger">Tooltip with icon <qz-icon height="18" name="info"></qz-icon></span>
-            </qz-tooltip>
-        </p>
-
-        <p>
-            <qz-tooltip position="top">
-                <qz-icon height="26" name="download"></qz-icon> &nbsp; This is the tooltip content
-                <span slot="trigger">Tooltip with icons inside the tooltip</span>
-            </qz-tooltip>
-        </p>
+    <!-- Info Banner -->
+    <div class="info-banner">
+        <div class="info-banner-content">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 0C4.477 0 0 4.477 0 10s4.477 10 10 10 10-4.477 10-10S15.523 0 10 0zm1 15H9v-2h2v2zm0-4H9V5h2v6z"/>
+            </svg>
+            <p>This development environment showcases all custom Quartz plugins for CKEditor 5. Test each component both inside the editor and as standalone web components.</p>
+        </div>
     </div>
 
-    <div id="components-showcase">
-        <h2>Quartz web-components outside CKEditor</h2>
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Editor Section -->
+        <section class="editor-section">
+            <div class="section-header">
+                <h2>Interactive Editor</h2>
+                <p>Test all plugins directly in the editor below</p>
+            </div>
 
-        <hr>
-        <br>
-        <h3>&lt;qz-link/&gt;</h3>
-        <p>Web component qz-link only:</p>
-        <p>
-            <qz-link href="#" title="A title">
-                Here is a link
-            </qz-link>
-        </p>
-        <p>Web component qz-link with button style:</p>
-        <p>
-            <qz-link href="#" title="A title" button>
-                Button style
-            </qz-link>
-        </p>
-        <p>Web component qz-link with outline button style:</p>
-        <p>
-            <qz-link href="#" title="A title" button outline>
-                Button style outline
-            </qz-link>
-        </p>
+            <div class="editor-wrapper">
+                <div id="editor">
+                    <p>
+                        Find on this editor all plugins created on this project. Inside CKEditor you have each possible example and on the right side out of the editor you have the same webcomponents added for having a real comparison of them.
+                    </p>
+                    <h2>
+                        &lt;qz-link&gt;
+                    </h2>
+                    <p>
+                        Here you have some examples:
+                        <qz-link href="#" title="title of just a link">Just a link</qz-link> &nbsp;
+                        <qz-link href="#" title="title of a button" button>As button</qz-link>
+                        and as &nbsp;
+                        <qz-link href="#" title="title of outline" button outline>outline button</qz-link>&nbsp;
+                        <qz-link href="#" title="title of outline" size="huge" button>A big button</qz-link>
+                    </p>
+                    <p>
+                        <qz-link href="http://google.com" title="" target="_self">Link with target to same window</qz-link>
+                        <qz-link href="http://google.com" title="" target="_blank">Link with target to new tab</qz-link>
+                    </p>
+                    <h2>
+                        &lt;qz-icon&gt;
+                    </h2>
+                    <p>
+                        Icon example:
+                        <qz-icon name="caret-down" height="24"></qz-icon>
+                    </p>
+                    <h2>
+                        &lt;qz-tooltip&gt;
+                    </h2>
 
+                    <p>
+                        <qz-tooltip position="top">
+                            This is a tooltip
+                            <span slot="trigger">Hover me</span>
+                        </qz-tooltip>
+                    </p>
 
-        <hr>
-        <br>
-        <h3>&lt;qz-icon/&gt;</h3>
+                    <p>
+                        <qz-tooltip position="top">
+                            This is the tooltip content.
+                            <span slot="trigger">Tooltip with icon <qz-icon height="18" name="info"></qz-icon></span>
+                        </qz-tooltip>
+                    </p>
 
-        <p>
-            <qz-icon height="26" name="download"></qz-icon>
-        </p>
+                    <p>
+                        <qz-tooltip position="top">
+                            <qz-icon height="26" name="download"></qz-icon> &nbsp; This is the tooltip content
+                            <span slot="trigger">Tooltip with icons inside the tooltip</span>
+                        </qz-tooltip>
+                    </p>
+                </div>
+            </div>
+        </section>
 
-        <hr>
-        <br>
-        <h3>&lt;qz-tooltip/&gt;</h3>
+        <!-- Components Showcase Section -->
+        <section class="showcase-section">
+            <div class="section-header">
+                <h2>Component Library</h2>
+                <p>Standalone Quartz web components</p>
+            </div>
 
-        <p>With an icon and top/bottom position:</p>
-        <p>
-            <qz-tooltip position="top">
-                <span slot="trigger">
-                    <qz-icon height="26" name="info"></qz-icon> sample on top
-                </span>
-                Here is tooltip with position top
-            </qz-tooltip>
-        </p>
-        <p>
-            <qz-tooltip position="bottom">
-                <span slot="trigger">
-                    <qz-icon height="26" name="info"></qz-icon> sample on bottom
-                </span>
-                Here is tooltip with position bottom
+            <div class="components-grid">
+                <!-- QZ Link Component -->
+                <div class="component-card">
+                    <div class="component-header">
+                        <h3>&lt;qz-link&gt;</h3>
+                        <span class="component-tag">Web Component</span>
+                    </div>
+                    <div class="component-content">
+                        <div class="example-group">
+                            <h4>Standard Link</h4>
+                            <div class="example-demo">
+                                <qz-link href="#" title="A title">
+                                    Here is a link
+                                </qz-link>
+                            </div>
+                            <pre class="code-snippet">&lt;qz-link href="#" title="A title"&gt;Here is a link&lt;/qz-link&gt;</pre>
+                        </div>
 
-            </qz-tooltip>
-        </p>
-        <p>With a text:</p>
-        <p>
-            <qz-tooltip position="top">
-                <span height="26" name="caret-down" slot="trigger">Hover this text</span>
-                Here is tooltip
-            </qz-tooltip>
-        </p>
+                        <div class="example-group">
+                            <h4>Button Style</h4>
+                            <div class="example-demo">
+                                <qz-link href="#" title="A title" button>
+                                    Button style
+                                </qz-link>
+                            </div>
+                            <pre class="code-snippet">&lt;qz-link href="#" title="A title" button&gt;Button style&lt;/qz-link&gt;</pre>
+                        </div>
+
+                        <div class="example-group">
+                            <h4>Outline Button</h4>
+                            <div class="example-demo">
+                                <qz-link href="#" title="A title" button outline>
+                                    Button style outline
+                                </qz-link>
+                            </div>
+                            <pre class="code-snippet">&lt;qz-link href="#" title="A title" button outline&gt;Outline&lt;/qz-link&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QZ Icon Component -->
+                <div class="component-card">
+                    <div class="component-header">
+                        <h3>&lt;qz-icon&gt;</h3>
+                        <span class="component-tag">Web Component</span>
+                    </div>
+                    <div class="component-content">
+                        <div class="example-group">
+                            <h4>Icon Display</h4>
+                            <div class="example-demo">
+                                <qz-icon height="26" name="download"></qz-icon>
+                            </div>
+                            <pre class="code-snippet">&lt;qz-icon height="26" name="download"&gt;&lt;/qz-icon&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QZ Tooltip Component -->
+                <div class="component-card">
+                    <div class="component-header">
+                        <h3>&lt;qz-tooltip&gt;</h3>
+                        <span class="component-tag">Web Component</span>
+                    </div>
+                    <div class="component-content">
+                        <div class="example-group">
+                            <h4>Top Position</h4>
+                            <div class="example-demo">
+                                <qz-tooltip position="top">
+                                    <span slot="trigger">
+                                        <qz-icon height="26" name="info"></qz-icon> Hover for info
+                                    </span>
+                                    Here is tooltip with position top
+                                </qz-tooltip>
+                            </div>
+                            <pre class="code-snippet">&lt;qz-tooltip position="top"&gt;
+  &lt;span slot="trigger"&gt;Hover&lt;/span&gt;
+  Tooltip content
+&lt;/qz-tooltip&gt;</pre>
+                        </div>
+
+                        <div class="example-group">
+                            <h4>Bottom Position</h4>
+                            <div class="example-demo">
+                                <qz-tooltip position="bottom">
+                                    <span slot="trigger">
+                                        <qz-icon height="26" name="info"></qz-icon> Hover for info
+                                    </span>
+                                    Here is tooltip with position bottom
+                                </qz-tooltip>
+                            </div>
+                            <pre class="code-snippet">&lt;qz-tooltip position="bottom"&gt;
+  &lt;span slot="trigger"&gt;Hover&lt;/span&gt;
+  Tooltip content
+&lt;/qz-tooltip&gt;</pre>
+                        </div>
+
+                        <div class="example-group">
+                            <h4>Text Trigger</h4>
+                            <div class="example-demo">
+                                <qz-tooltip position="top">
+                                    <span slot="trigger">Hover this text</span>
+                                    Here is tooltip
+                                </qz-tooltip>
+                            </div>
+                            <pre class="code-snippet">&lt;qz-tooltip position="top"&gt;
+  &lt;span slot="trigger"&gt;Text&lt;/span&gt;
+  Tooltip content
+&lt;/qz-tooltip&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </div>
 
-</div>
+    <!-- Footer -->
+    <footer class="dev-footer">
+        <div class="dev-footer-content">
+            <p>CKEditor 5 Quartz Plugins - Development Environment</p>
+            <p class="footer-meta">Built with Vite 7.1 · TypeScript 5.7 · CKEditor 5.47</p>
+        </div>
+    </footer>
 
 <script type="module" src="./src/preview.ts"></script>
 </body>
