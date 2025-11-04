@@ -1,0 +1,25 @@
+/**
+ * Global styles for custom webcomponents
+ * These styles apply to the light DOM and complement the shadow DOM styles
+ */
+
+/* Ensure icons align properly with text */
+qz-icon {
+  vertical-align: bottom;
+  display: inline-block;
+}
+
+/* Ensure links display inline */
+qz-link {
+  display: inline-block;
+}
+
+/* Ensure tooltips display inline */
+qz-tooltip {
+  display: inline-block;
+}
+
+/* Optional: Add some spacing for buttons in paragraphs */
+p qz-link[button] {
+  margin: 4px 2px;
+}

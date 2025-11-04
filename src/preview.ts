@@ -7,6 +7,12 @@ import QzIcons from "./plugins/QzIcons/Plugin";
 import QzTooltip from "./plugins/QzTooltip/Plugin";
 import EnhancedLink from "./plugins/enhancedLink/enhancedLink";
 
+// Import custom webcomponents (replaces Quartz dependency)
+import './webcomponents/qz-link';
+import './webcomponents/qz-tooltip';
+import './webcomponents/qz-icon';
+import './webcomponents/styles/webcomponents.css';
+
 ClassicEditor
     .create(document.querySelector('#editor') as HTMLElement, {
         plugins: [
